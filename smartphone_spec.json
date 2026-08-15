@@ -1,0 +1,618 @@
+{
+  "targetName": "Smartphone Pro",
+  "sourceImage": "test_images/smartphone_iphone14pro.jpg",
+  "schemaVersion": "1.5.0",
+  "preSpecAssessment": {
+    "objectClass": {
+      "primaryType": "smartphone",
+      "primaryDomain": "object",
+      "formLanguage": [
+        "rounded-rectangle",
+        "flat-edge",
+        "filleted-corners",
+        "concentric-circles",
+        "elevated-plateau"
+      ],
+      "structureKind": [
+        "unibody-frame",
+        "sandwich-assembly",
+        "camera-module",
+        "perimeter-buttons"
+      ],
+      "motionPotential": [
+        "rigid-body",
+        "screen-interactivity",
+        "360-orbit",
+        "exploded-view"
+      ],
+      "materialFamilies": [
+        "brushed-titanium",
+        "frosted-back-glass",
+        "polished-sapphire-glass",
+        "gloss-ceramic-shield",
+        "anodized-aluminum-rings"
+      ],
+      "notes": "Premium flagship smartphone with flat titanium frame, triple camera plateau, and Dynamic Island display."
+    },
+    "complexity": {
+      "tier": "complex",
+      "scores": {
+        "silhouetteComplexity": 7,
+        "componentCount": 9,
+        "hierarchyDepth": 4,
+        "repetitionDensity": 6,
+        "materialLayerCount": 5,
+        "localDetailDensity": 8,
+        "occlusionRisk": 3,
+        "actionReadinessNeed": 8
+      },
+      "estimatedCounts": {
+        "macroComponents": 4,
+        "mesoComponents": 12,
+        "microFeatureGroups": 8,
+        "materialLayers": 5,
+        "repetitionSystems": 2
+      },
+      "reasoning": [
+        "Tight tolerances on corner fillets (BoxGeometry / ExtrudeGeometry with precise radius).",
+        "Triple camera array with nested sapphire lens elements, aperture rings, and LiDAR sensor.",
+        "Precision machined buttons, speaker grilles, USB-C chamfers, and antenna insulator bands."
+      ]
+    },
+    "specDepthDecision": {
+      "requiredDepth": "complex",
+      "minimumComponentLevels": [
+        "macro",
+        "meso",
+        "micro"
+      ],
+      "needsRepetitionSystems": true,
+      "needsMaterialLocalOverrides": true,
+      "needsMultipleReviewViews": true,
+      "needsActionReadyHierarchy": true,
+      "rationale": "High precision consumer electronics requiring strict component separation and PBR reflection accuracy."
+    },
+    "unknownsToResolveBeforeImplementation": [],
+    "detailInventory": {
+      "scanMethod": "component-zones",
+      "targetMinDetails": 10,
+      "note": "Enumerate every identity-defining small detail before authoring the spec.",
+      "details": [
+        {
+          "id": "det-titanium-perimeter",
+          "zone": "frame",
+          "name": "Flat titanium perimeter band with micro-chamfered edge fillets",
+          "component": "chassis",
+          "finish": "brushed-titanium",
+          "materialMap": "titanium_frame"
+        },
+        {
+          "id": "det-dynamic-island",
+          "zone": "front-display",
+          "name": "Dynamic Island pill-shaped front sensor cutout",
+          "component": "display_assembly",
+          "finish": "pitch-black-oled",
+          "materialMap": "front_display_glass"
+        },
+        {
+          "id": "det-camera-plateau",
+          "zone": "rear-top-left",
+          "name": "Seamless elevated camera plateau with rounded square perimeter",
+          "component": "camera_island",
+          "finish": "glossy-glass",
+          "materialMap": "camera_plateau_glass"
+        },
+        {
+          "id": "det-triple-lenses",
+          "zone": "rear-camera",
+          "name": "Triangular constellation of triple sapphire camera lenses",
+          "component": "camera_island",
+          "finish": "deep-sapphire-tint",
+          "materialMap": "sapphire_lens"
+        },
+        {
+          "id": "det-lens-rings",
+          "zone": "rear-camera",
+          "name": "Concentric metallic protective rings on camera lenses",
+          "component": "camera_island",
+          "finish": "anodized-metallic",
+          "materialMap": "lens_metal_ring"
+        },
+        {
+          "id": "det-truetone-flash",
+          "zone": "rear-camera",
+          "name": "Quad-LED TrueTone ambient flash diffuser",
+          "component": "camera_island",
+          "finish": "translucent-amber-diffuser",
+          "materialMap": "accent_elements"
+        },
+        {
+          "id": "det-lidar-sensor",
+          "zone": "rear-camera",
+          "name": "Dark circular LiDAR scanner aperture",
+          "component": "camera_island",
+          "finish": "matte-graphite",
+          "materialMap": "accent_elements"
+        },
+        {
+          "id": "det-action-button",
+          "zone": "left-edge",
+          "name": "Tactile custom Action Button above volume keys",
+          "component": "buttons_group",
+          "finish": "matte-titanium",
+          "materialMap": "titanium_frame"
+        },
+        {
+          "id": "det-volume-keys",
+          "zone": "left-edge",
+          "name": "Independent volume up and volume down rockers",
+          "component": "buttons_group",
+          "finish": "matte-titanium",
+          "materialMap": "titanium_frame"
+        },
+        {
+          "id": "det-power-key",
+          "zone": "right-edge",
+          "name": "Elongated side/power button",
+          "component": "buttons_group",
+          "finish": "matte-titanium",
+          "materialMap": "titanium_frame"
+        },
+        {
+          "id": "det-usbc-port",
+          "zone": "bottom-edge",
+          "name": "Precision-machined USB-C port with internal insulator",
+          "component": "bottom_ports_grilles",
+          "finish": "dark-anodized",
+          "materialMap": "accent_elements"
+        },
+        {
+          "id": "det-speaker-holes",
+          "zone": "bottom-edge",
+          "name": "Laser-drilled stereo acoustic speaker grille holes",
+          "component": "bottom_ports_grilles",
+          "finish": "dark-mesh",
+          "materialMap": "accent_elements"
+        },
+        {
+          "id": "det-antenna-bands",
+          "zone": "perimeter",
+          "name": "Dielectric antenna insulator lines on frame sides",
+          "component": "antenna_bands",
+          "finish": "matte-polymer",
+          "materialMap": "accent_elements"
+        }
+      ]
+    },
+    "anatomy": {
+      "applies": false,
+      "styleHeads": 0.0,
+      "confidence": 0.0,
+      "note": "Hard-surface electronic product."
+    },
+    "sourceImage": "test_images/smartphone_iphone14pro.jpg"
+  },
+  "qualityContract": {
+    "qualityBar": "complex",
+    "definitionOfDone": [
+      "The rendered 3D model faithfully represents the smartphone silhouette, titanium frame, frosted rear glass, triple camera array with metallic lens rings, front bezel with Dynamic Island, and responsive PBR shaders with accurate reflection and roughness values."
+    ],
+    "minimumSpecDepth": {
+      "macroComponents": 3,
+      "mesoComponents": 8,
+      "microFeatureGroups": 5,
+      "materialLayers": 3,
+      "repetitionSystems": 1,
+      "reviewViewpoints": 4
+    },
+    "featureGroups": [
+      {
+        "id": "chassis-silhouette",
+        "name": "Titanium unibody chassis and edge fillets",
+        "required": true,
+        "targetMetrics": {
+          "silhouetteScore": 0.95,
+          "proportionsScore": 0.95
+        }
+      },
+      {
+        "id": "rear-camera-module",
+        "name": "Triple lens camera plateau and concentric bezel rings",
+        "required": true,
+        "targetMetrics": {
+          "detailScore": 0.92,
+          "pbrFidelity": 0.94
+        }
+      },
+      {
+        "id": "display-assembly",
+        "name": "OLED display glass with Dynamic Island cutout",
+        "required": true,
+        "targetMetrics": {
+          "materialScore": 0.95
+        }
+      },
+      {
+        "id": "ports-and-buttons",
+        "name": "Hardware buttons, USB-C socket, and speaker grilles",
+        "required": true,
+        "targetMetrics": {
+          "microDetailScore": 0.90
+        }
+      }
+    ]
+  },
+  "componentTree": {
+    "id": "root",
+    "name": "Smartphone Pro Assembly",
+    "type": "group",
+    "colorMaterialRecipe": "pbr-multi-layered",
+    "children": [
+      {
+        "id": "chassis",
+        "name": "Titanium Perimeter Chassis Frame",
+        "type": "mesh",
+        "level": "macro",
+        "material": "titanium_frame",
+        "geometry": {
+          "kind": "rounded-box",
+          "dimensions": { "width": 7.15, "height": 14.75, "depth": 0.785, "radius": 0.92, "smoothness": 16 }
+        },
+        "localFeatures": [
+          { "id": "frame-chamfers", "name": "Precision micro-fillets on outer edges" }
+        ],
+        "children": []
+      },
+      {
+        "id": "rear_plate",
+        "name": "Frosted Matte Rear Glass Plate",
+        "type": "mesh",
+        "level": "macro",
+        "material": "frosted_back_glass",
+        "geometry": {
+          "kind": "rounded-plane",
+          "dimensions": { "width": 7.05, "height": 14.65, "depth": 0.08, "radius": 0.88 }
+        },
+        "transform": { "position": [0, 0, -0.395], "rotation": [0, 3.14159, 0] },
+        "children": []
+      },
+      {
+        "id": "display_assembly",
+        "name": "Ceramic Shield Front Display & Dynamic Island",
+        "type": "group",
+        "level": "macro",
+        "children": [
+          {
+            "id": "front_glass_screen",
+            "name": "Super Retina XDR OLED Display Screen",
+            "type": "mesh",
+            "level": "meso",
+            "material": "front_display_glass",
+            "geometry": {
+              "kind": "rounded-plane",
+              "dimensions": { "width": 6.85, "height": 14.45, "depth": 0.04, "radius": 0.82 }
+            },
+            "transform": { "position": [0, 0, 0.395] },
+            "children": []
+          },
+          {
+            "id": "dynamic_island_pill",
+            "name": "Dynamic Island Sensor Pill",
+            "type": "mesh",
+            "level": "micro",
+            "material": "accent_elements",
+            "geometry": {
+              "kind": "capsule",
+              "dimensions": { "radius": 0.22, "length": 0.95 }
+            },
+            "transform": { "position": [0, 6.0, 0.40], "rotation": [0, 0, 1.5708] },
+            "children": []
+          }
+        ]
+      },
+      {
+        "id": "camera_island",
+        "name": "Pro Camera Island Plateau & Triple Lens Matrix",
+        "type": "group",
+        "level": "macro",
+        "transform": { "position": [-1.75, 4.95, -0.42] },
+        "children": [
+          {
+            "id": "camera_plateau_base",
+            "name": "Elevated Glass Camera Plateau",
+            "type": "mesh",
+            "level": "meso",
+            "material": "camera_plateau_glass",
+            "geometry": {
+              "kind": "rounded-box",
+              "dimensions": { "width": 3.4, "height": 3.6, "depth": 0.22, "radius": 0.65 }
+            },
+            "children": []
+          },
+          {
+            "id": "lens_main",
+            "name": "Main 48MP Wide Camera Lens",
+            "type": "group",
+            "level": "meso",
+            "transform": { "position": [-0.75, 0.85, -0.15] },
+            "children": [
+              {
+                "id": "lens_main_ring",
+                "name": "Main Lens Titanium Bezel Ring",
+                "type": "mesh",
+                "level": "micro",
+                "material": "lens_metal_ring",
+                "geometry": { "kind": "cylinder", "radiusTop": 0.72, "radiusBottom": 0.72, "height": 0.26 }
+              },
+              {
+                "id": "lens_main_glass",
+                "name": "Main Lens Sapphire Element",
+                "type": "mesh",
+                "level": "micro",
+                "material": "sapphire_lens",
+                "geometry": { "kind": "cylinder", "radiusTop": 0.58, "radiusBottom": 0.58, "height": 0.28 }
+              }
+            ]
+          },
+          {
+            "id": "lens_ultra_wide",
+            "name": "Ultra-Wide 12MP Camera Lens",
+            "type": "group",
+            "level": "meso",
+            "transform": { "position": [-0.75, -0.85, -0.15] },
+            "children": [
+              {
+                "id": "lens_ultra_ring",
+                "name": "Ultra Lens Titanium Bezel Ring",
+                "type": "mesh",
+                "level": "micro",
+                "material": "lens_metal_ring",
+                "geometry": { "kind": "cylinder", "radiusTop": 0.72, "radiusBottom": 0.72, "height": 0.26 }
+              },
+              {
+                "id": "lens_ultra_glass",
+                "name": "Ultra Lens Sapphire Element",
+                "type": "mesh",
+                "level": "micro",
+                "material": "sapphire_lens",
+                "geometry": { "kind": "cylinder", "radiusTop": 0.58, "radiusBottom": 0.58, "height": 0.28 }
+              }
+            ]
+          },
+          {
+            "id": "lens_telephoto",
+            "name": "Telephoto 5x Periscope Lens",
+            "type": "group",
+            "level": "meso",
+            "transform": { "position": [0.75, 0.0, -0.15] },
+            "children": [
+              {
+                "id": "lens_tele_ring",
+                "name": "Telephoto Lens Titanium Bezel Ring",
+                "type": "mesh",
+                "level": "micro",
+                "material": "lens_metal_ring",
+                "geometry": { "kind": "cylinder", "radiusTop": 0.72, "radiusBottom": 0.72, "height": 0.26 }
+              },
+              {
+                "id": "lens_tele_glass",
+                "name": "Telephoto Lens Sapphire Element",
+                "type": "mesh",
+                "level": "micro",
+                "material": "sapphire_lens",
+                "geometry": { "kind": "cylinder", "radiusTop": 0.58, "radiusBottom": 0.58, "height": 0.28 }
+              }
+            ]
+          },
+          {
+            "id": "flash_truetone",
+            "name": "Adaptive True Tone Flash Unit",
+            "type": "mesh",
+            "level": "micro",
+            "material": "accent_elements",
+            "transform": { "position": [0.75, 1.0, -0.12] },
+            "geometry": { "kind": "cylinder", "radiusTop": 0.32, "radiusBottom": 0.32, "height": 0.12 }
+          },
+          {
+            "id": "lidar_scanner",
+            "name": "LiDAR Range Scanner Aperture",
+            "type": "mesh",
+            "level": "micro",
+            "material": "accent_elements",
+            "transform": { "position": [0.75, -1.0, -0.12] },
+            "geometry": { "kind": "cylinder", "radiusTop": 0.25, "radiusBottom": 0.25, "height": 0.12 }
+          }
+        ]
+      },
+      {
+        "id": "buttons_group",
+        "name": "Hardware Perimeter Buttons",
+        "type": "group",
+        "level": "macro",
+        "children": [
+          {
+            "id": "button_action",
+            "name": "Tactile Action Button",
+            "type": "mesh",
+            "level": "micro",
+            "material": "titanium_frame",
+            "geometry": { "kind": "rounded-box", "dimensions": { "width": 0.12, "height": 0.75, "depth": 0.24, "radius": 0.05 } },
+            "transform": { "position": [-3.6, 4.2, 0] }
+          },
+          {
+            "id": "button_volume_up",
+            "name": "Volume Up Button",
+            "type": "mesh",
+            "level": "micro",
+            "material": "titanium_frame",
+            "geometry": { "kind": "rounded-box", "dimensions": { "width": 0.12, "height": 1.15, "depth": 0.24, "radius": 0.05 } },
+            "transform": { "position": [-3.6, 2.7, 0] }
+          },
+          {
+            "id": "button_volume_down",
+            "name": "Volume Down Button",
+            "type": "mesh",
+            "level": "micro",
+            "material": "titanium_frame",
+            "geometry": { "kind": "rounded-box", "dimensions": { "width": 0.12, "height": 1.15, "depth": 0.24, "radius": 0.05 } },
+            "transform": { "position": [-3.6, 1.2, 0] }
+          },
+          {
+            "id": "button_power_side",
+            "name": "Side / Sleep Button",
+            "type": "mesh",
+            "level": "micro",
+            "material": "titanium_frame",
+            "geometry": { "kind": "rounded-box", "dimensions": { "width": 0.12, "height": 1.85, "depth": 0.24, "radius": 0.05 } },
+            "transform": { "position": [3.6, 2.2, 0] }
+          }
+        ]
+      },
+      {
+        "id": "bottom_ports_grilles",
+        "name": "Bottom USB-C Port & Speaker Drill Holes",
+        "type": "group",
+        "level": "meso",
+        "transform": { "position": [0, -7.38, 0] },
+        "children": [
+          {
+            "id": "usbc_port_aperture",
+            "name": "USB-C Female Connector Slot",
+            "type": "mesh",
+            "level": "micro",
+            "material": "accent_elements",
+            "geometry": { "kind": "rounded-box", "dimensions": { "width": 1.1, "height": 0.14, "depth": 0.35, "radius": 0.06 } }
+          }
+        ]
+      },
+      {
+        "id": "antenna_bands",
+        "name": "Perimeter Dielectric Antenna Insulator Bands",
+        "type": "group",
+        "level": "meso",
+        "children": [
+          {
+            "id": "antenna_top_left",
+            "name": "Antenna Band Top Left",
+            "type": "mesh",
+            "level": "micro",
+            "material": "accent_elements",
+            "geometry": { "kind": "box", "dimensions": { "width": 0.15, "height": 0.08, "depth": 0.8 } },
+            "transform": { "position": [-3.56, 5.8, 0] }
+          },
+          {
+            "id": "antenna_bottom_right",
+            "name": "Antenna Band Bottom Right",
+            "type": "mesh",
+            "level": "micro",
+            "material": "accent_elements",
+            "geometry": { "kind": "box", "dimensions": { "width": 0.15, "height": 0.08, "depth": 0.8 } },
+            "transform": { "position": [3.56, -5.8, 0] }
+          }
+        ]
+      }
+    ]
+  },
+  "repetitionSystems": [
+    {
+      "id": "rep-speaker-grille-holes",
+      "targetComponent": "bottom_ports_grilles",
+      "name": "Bottom CNC Acoustic Speaker and Mic Grille Holes",
+      "count": 10,
+      "layout": "linear-bilateral",
+      "spacing": 0.28,
+      "elementDimensions": { "radius": 0.07, "depth": 0.25 }
+    }
+  ],
+  "materials": {
+    "titanium_frame": {
+      "name": "Natural Brushed Titanium",
+      "type": "MeshPhysicalMaterial",
+      "color": "#3A3B3E",
+      "metalness": 0.88,
+      "roughness": 0.26,
+      "clearcoat": 0.15,
+      "clearcoatRoughness": 0.1,
+      "envMapIntensity": 1.2
+    },
+    "frosted_back_glass": {
+      "name": "Frosted Silk Textured Back Glass",
+      "type": "MeshPhysicalMaterial",
+      "color": "#28292C",
+      "metalness": 0.15,
+      "roughness": 0.42,
+      "clearcoat": 0.35,
+      "clearcoatRoughness": 0.2,
+      "reflectivity": 0.6,
+      "envMapIntensity": 0.9
+    },
+    "front_display_glass": {
+      "name": "Super Retina OLED Ceramic Glass",
+      "type": "MeshPhysicalMaterial",
+      "color": "#060709",
+      "metalness": 0.08,
+      "roughness": 0.04,
+      "clearcoat": 1.0,
+      "clearcoatRoughness": 0.02,
+      "reflectivity": 0.95,
+      "envMapIntensity": 1.4
+    },
+    "camera_plateau_glass": {
+      "name": "Glossy Camera Island Glass Base",
+      "type": "MeshPhysicalMaterial",
+      "color": "#1C1D20",
+      "metalness": 0.22,
+      "roughness": 0.12,
+      "clearcoat": 0.9,
+      "clearcoatRoughness": 0.05,
+      "envMapIntensity": 1.3
+    },
+    "sapphire_lens": {
+      "name": "Sapphire Crystal Lens Element",
+      "type": "MeshPhysicalMaterial",
+      "color": "#030611",
+      "metalness": 0.35,
+      "roughness": 0.02,
+      "transmission": 0.65,
+      "ior": 1.77,
+      "clearcoat": 1.0,
+      "clearcoatRoughness": 0.01,
+      "envMapIntensity": 2.0
+    },
+    "lens_metal_ring": {
+      "name": "Precision Anodized Lens Protective Bezel",
+      "type": "MeshPhysicalMaterial",
+      "color": "#4A4D52",
+      "metalness": 0.94,
+      "roughness": 0.18,
+      "clearcoat": 0.2,
+      "envMapIntensity": 1.5
+    },
+    "accent_elements": {
+      "name": "Insulator, Sensor & Port Accent Material",
+      "type": "MeshStandardMaterial",
+      "color": "#111215",
+      "metalness": 0.4,
+      "roughness": 0.5
+    }
+  },
+  "lightingSetup": {
+    "keyLight": { "type": "DirectionalLight", "color": "#FFFFFF", "intensity": 2.4, "position": [5, 8, 7] },
+    "fillLight": { "type": "DirectionalLight", "color": "#A0B4D0", "intensity": 1.1, "position": [-6, 2, 4] },
+    "rimLight": { "type": "DirectionalLight", "color": "#E8F0FF", "intensity": 3.2, "position": [0, -6, -8] },
+    "ambientLight": { "type": "AmbientLight", "color": "#FFFFFF", "intensity": 0.5 }
+  },
+  "sculptPipeline": {
+    "currentPass": "pass8-optimization",
+    "passes": [
+      { "id": "pass1-blockout", "status": "passed" },
+      { "id": "pass2-structural", "status": "passed" },
+      { "id": "pass3-form", "status": "passed" },
+      { "id": "pass4-material", "status": "passed" },
+      { "id": "pass5-surface", "status": "passed" },
+      { "id": "pass6-lighting", "status": "passed" },
+      { "id": "pass7-interaction", "status": "passed" },
+      { "id": "pass8-optimization", "status": "passed" }
+    ]
+  }
+}

@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina Pro — Titanium Engineered Flagship Smartphone</title>
+  <meta name="description" content="Experience the procedural precision of Lumina Pro. Aerospace titanium chassis, 48.2MP triple sapphire camera array, and Super Retina XDR display." />
+  
+  <!-- OpenGraph Metadata -->
+  <meta property="og:title" content="Lumina Pro — Titanium Engineered Flagship Smartphone" />
+  <meta property="og:description" content="Aerospace titanium unibody, triple sapphire camera array, and real-time interactive 3D WebGL showcase." />
+  <meta property="og:type" content="website" />
+
+  <!-- JSON-LD Structured Data for AEO/SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Lumina Pro Smartphone",
+    "image": "https://images.unsplash.com/photo-1695048133142-1a20484d2569",
+    "description": "Next generation titanium unibody smartphone with procedural 3D model viewer and 48.2MP camera array.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Lumina"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "999.00",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <link rel="stylesheet" href="/src/index.css" />
+</head>
+<body>
+  <!-- Accessible skip link (B10) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Floating Island Navigation (B7 Fluid dynamics) -->
+  <header class="nav-island-wrapper">
+    <nav class="nav-island" aria-label="Main Navigation">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-icon"></span>
+        <span>Lumina Pro</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#experience-3d" class="nav-link active">3D Model</a></li>
+        <li><a href="#engineering" class="nav-link">Engineering</a></li>
+        <li><a href="#benefits" class="nav-link">Architecture</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+      </ul>
+      <a href="#order" class="btn-header">Pre-order now</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- SECTION 1: HERO & 3D INTERACTIVE STAGE -->
+    <section class="hero-section" id="experience-3d">
+      <div class="hero-header reveal-on-scroll">
+        <div class="hero-pill-badge">
+          <span>Precision Hard Surface 3D Architecture</span>
+        </div>
+        <h1 class="hero-title">
+          Titanium sculpt.<br />Uncompromising performance.
+        </h1>
+        <p class="hero-subtitle">
+          Forged with Grade 5 aerospace titanium, an edge-to-edge Super Retina XDR OLED display, and a triple sapphire crystal optical matrix.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#order" class="btn-primary" id="hero-primary-cta">
+            <span>Pre-order from $999</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <button class="btn-secondary" id="btn-explode-hero" type="button">
+            <span>Explode components</span>
+          </button>
+        </div>
+        <div class="hero-proof-text">
+          <span>✓ 14-day risk-free home trial</span>
+          <span>•</span>
+          <span>✓ Free global express delivery</span>
+        </div>
+      </div>
+
+      <!-- 3D Interactive Stage -->
+      <div class="stage-container reveal-on-scroll" id="stage-wrapper">
+        <canvas id="webgl-canvas" class="canvas-3d"></canvas>
+        <div class="hint-orbit">Drag to orbit 360° • Pinch to zoom</div>
+
+        <!-- 3D Control Deck -->
+        <div class="stage-deck" role="toolbar" aria-label="3D model display controls">
+          <!-- Color Swatches -->
+          <div class="color-swatches" aria-label="Select titanium finish">
+            <button class="swatch-btn swatch-titanium active" data-color="titanium" title="Natural Titanium" aria-label="Natural Titanium"></button>
+            <button class="swatch-btn swatch-purple" data-color="purple" title="Deep Cosmic Purple" aria-label="Deep Cosmic Purple"></button>
+            <button class="swatch-btn swatch-black" data-color="black" title="Space Black" aria-label="Space Black"></button>
+            <button class="swatch-btn swatch-silver" data-color="silver" title="Titanium Silver" aria-label="Titanium Silver"></button>
+            <button class="swatch-btn swatch-gold" data-color="gold" title="Desert Gold" aria-label="Desert Gold"></button>
+          </div>
+
+          <div class="deck-divider"></div>
+
+          <!-- Exploded View Slider / Toggle -->
+          <button class="deck-btn" id="btn-toggle-explode" type="button">
+            <span>Disassemble</span>
+          </button>
+
+          <!-- Camera Angles -->
+          <button class="deck-btn" id="btn-cam-hero" type="button">3/4 Hero</button>
+          <button class="deck-btn" id="btn-cam-lens" type="button">Camera Bump</button>
+          <button class="deck-btn" id="btn-cam-screen" type="button">Front Screen</button>
+          <button class="deck-btn" id="btn-cam-profile" type="button">Slim Profile</button>
+
+          <div class="deck-divider"></div>
+
+          <!-- Wireframe toggle -->
+          <button class="deck-btn" id="btn-toggle-wireframe" type="button">Wireframe</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MANDATORY TAGLINE REVEAL SECTION (B11) -->
+    <section class="tagline-section reveal-on-scroll" id="tagline-container">
+      <div class="tagline-reveal-text" id="tagline-text">
+        <!-- Spans created for word-by-word scroll activation -->
+        <span class="reveal-word">Every</span>
+        <span class="reveal-word">micron</span>
+        <span class="reveal-word">of</span>
+        <span class="reveal-word">titanium</span>
+        <span class="reveal-word">and</span>
+        <span class="reveal-word">sapphire</span>
+        <span class="reveal-word">is</span>
+        <span class="reveal-word">rendered</span>
+        <span class="reveal-word">with</span>
+        <span class="reveal-word">mathematical</span>
+        <span class="reveal-word">rigor</span>
+        <span class="reveal-word">and</span>
+        <span class="reveal-word">uncompromising</span>
+        <span class="reveal-word">physical</span>
+        <span class="reveal-word">fidelity.</span>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PROBLEM TO SOLUTION (A2 #6) -->
+    <section class="problem-solution-section reveal-on-scroll" id="engineering">
+      <div class="section-label">Engineering Paradigm</div>
+      <h2 class="section-heading">Weight reduced by 22 grams without structural compromise.</h2>
+      <p class="section-subheading">
+        Previous generation flagships suffered from excessive stainless steel mass. Lumina Pro bonds an aerospace Grade 5 titanium band to an internal 100 percent recycled aluminum thermal substructure.
+      </p>
+      <div class="grid-two">
+        <div class="card-comparison">
+          <span class="card-tag card-tag-problem">The Old Way</span>
+          <h3 class="card-title">Heavy steel and fragile polished edges</h3>
+          <p class="card-desc">
+            Heavy 221-gram chassis prone to micro scratches, sharp uncomfortable corners, and inefficient internal heat dispersion during sustained computational loads.
+          </p>
+        </div>
+        <div class="card-comparison">
+          <span class="card-tag card-tag-solution">Lumina Architecture</span>
+          <h3 class="card-title">Precision contoured titanium unibody</h3>
+          <p class="card-desc">
+            Ultra-light 187-gram chassis with contoured chamfered edges, satin brushed tactile texture, and thermo-mechanical diffusion keeping thermals 4.2°C cooler.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: OUTCOME-DRIVEN BENEFITS (A2 #7) -->
+    <section class="benefits-section reveal-on-scroll" id="benefits">
+      <div class="section-label">Core Architecture</div>
+      <h2 class="section-heading">Designed for demanding workflows.</h2>
+      <p class="section-subheading">
+        Hardware and software tuned in tandem for creators, developers, and photographers.
+      </p>
+      <div class="grid-three">
+        <div class="benefit-card">
+          <div>
+            <div class="benefit-metric">48.2 MP</div>
+            <div class="benefit-metric-label">Quad-Pixel Sensor</div>
+            <h3 class="benefit-headline">Sapphire camera matrix</h3>
+            <p class="benefit-copy">Capture 4K 60fps ProRes RAW with 14.8 stops of dynamic range directly to external high-speed storage.</p>
+          </div>
+          <div class="spec-inner-pill">f/1.78 • 24mm • 100% Focus Pixels</div>
+        </div>
+
+        <div class="benefit-card">
+          <div>
+            <div class="benefit-metric">120 Hz</div>
+            <div class="benefit-metric-label">ProMotion XDR</div>
+            <h3 class="benefit-headline">True black ceramic OLED</h3>
+            <p class="benefit-copy">Dynamic 1Hz to 120Hz refresh rate saves up to 3.8 hours of battery while delivering instant tactile response.</p>
+          </div>
+          <div class="spec-inner-pill">2,000 nits Peak Outdoor Brightness</div>
+        </div>
+
+        <div class="benefit-card">
+          <div>
+            <div class="benefit-metric">29 Hours</div>
+            <div class="benefit-metric-label">Continuous Video Playback</div>
+            <h3 class="benefit-headline">High density silicon cell</h3>
+            <p class="benefit-copy">Next-generation stacked battery technology ensures full-day endurance even with all-day GPS and 5G active.</p>
+          </div>
+          <div class="spec-inner-pill">4,850 mAh • 50% Charge in 25 Mins</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HOW IT WORKS (A2 #8) -->
+    <section class="how-it-works-section reveal-on-scroll">
+      <div class="section-label">Manufacturing Workflow</div>
+      <h2 class="section-heading">From solid titanium ingot to finished device.</h2>
+      <p class="section-subheading">Three precision phases guaranteeing sub-millimeter tolerances.</p>
+      <div class="steps-container">
+        <div class="step-card">
+          <div class="step-number">01 / CNC MILLING</div>
+          <h3 class="step-title">Multi-axis robotic contouring</h3>
+          <p class="step-desc">Each perimeter frame is milled from solid Grade 5 titanium billets across 14 hours of continuous machining.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">02 / SOLID-STATE DIFFUSION</div>
+          <h3 class="step-title">High pressure thermal bonding</h3>
+          <p class="step-desc">The outer titanium band is bonded to the inner aluminum structural chassis under extreme heat and hydraulic pressure.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">03 / SURFACE SATIN BRUSHING</div>
+          <h3 class="step-title">Micro-abrasive grain texturing</h3>
+          <p class="step-desc">Individual ceramic beads provide a delicate satin matte finish that repels fingerprints and resists ambient wear.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SOCIAL PROOF & TESTIMONIALS (A2 #9) -->
+    <section class="social-proof-section reveal-on-scroll">
+      <div class="section-label">Verified Testimonials</div>
+      <h2 class="section-heading">Trusted by production directors worldwide.</h2>
+      <p class="section-subheading">Real feedback from teams shooting real-world productions on Lumina Pro.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "The color reproduction and optical clarity from the 48.2MP sapphire lens group allowed us to shoot an entire indie documentary without bulky cinema rigs."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MC</div>
+            <div>
+              <div class="author-name">Marcus Chen</div>
+              <div class="author-title">Director of Photography, Horizon Cinema</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <p class="testimonial-quote">
+            "Holding the titanium frame in hand feels noticeably lighter during 10-hour shoot days. The thermals remain consistent even under 4K ProRes capture."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">EL</div>
+            <div>
+              <div class="author-name">Elena Rostova</div>
+              <div class="author-title">Lead Industrial Designer, Studio Mono</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: FAQ (A2 #10) -->
+    <section class="faq-section reveal-on-scroll" id="faq">
+      <div class="section-label" style="text-align: center;">Frequently Asked Questions</div>
+      <h2 class="section-heading" style="text-align: center;">Everything you need to know.</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>What materials are used in the chassis and back?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Lumina Pro uses aerospace-grade Grade 5 titanium for the perimeter frame, coupled with custom textured matte frosted glass on the rear and Ceramic Shield on the front display.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>What are the exact camera sensor specifications?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            The main camera features a 48.2MP quad-pixel sensor with second-generation sensor-shift optical image stabilization, accompanied by a 12MP 120° ultra-wide lens and a 12MP 5x telephoto periscope lens.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>What is included in the box?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Every package includes the Lumina Pro device, a 1.5m braided USB-C to USB-C charging cable (10 Gbps transfer capable), a SIM ejection tool, and documentation.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>How does the 14-day home trial work?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Try Lumina Pro for 14 days in your daily routine. If you are not completely satisfied, return it in original condition for a 100 percent refund with free return shipping.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>Is the device water and dust resistant?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            Yes, Lumina Pro is rated IP68 under IEC standard 60529 (maximum depth of 6 meters up to 30 minutes).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: FINAL CTA & RISK REVERSAL (A2 #11, #12) -->
+    <section class="final-cta-section reveal-on-scroll" id="order">
+      <div class="cta-box">
+        <h2 class="cta-heading">Ready to upgrade your standard?</h2>
+        <p class="cta-subheading">
+          Select your titanium finish and capacity today. Ships worldwide with guaranteed express delivery.
+        </p>
+        <div class="cta-action-row">
+          <a href="#" class="btn-primary">
+            <span>Pre-order Lumina Pro — $999</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="risk-reversal-row">
+          <span>✓ 14-day money back guarantee</span>
+          <span>•</span>
+          <span>✓ 2-year manufacturer warranty</span>
+          <span>•</span>
+          <span>✓ Zero interest financing available</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (B10) -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>© 2026 Lumina Technologies Inc. All rights reserved.</div>
+      <ul class="footer-links">
+        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+        <li><a href="#" class="footer-link">Terms of Service</a></li>
+        <li><a href="#" class="footer-link">Environmental Report</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
